@@ -30,7 +30,7 @@ end
 
 The `application` method accepts the following options:
 
-* `acl_file:` path to the [[Access Control List|Access Control Lists]] file for this app. Defaults to `config/acl.yml`
+* `acl_file:` path to the [[Access Control List|Access Control Lists]] file for this app. Defaults to `config/acl.yml`.
 * `matchers:` a set of ACL [[matchers]] to use. The above example configures [[X.509]] matchers only.
 
 ### config/environments/development.rb
@@ -43,6 +43,11 @@ Rails.application.configure do
 end
 ```
 
+The `development` method accepts the following options:
+
+* `development_credentials:` a hash of simulated credentials to use in the development environment.
+* `error_page:` (defaults to `:debug`) enables [[error page]] middleware for handling AuthZ failures.
+
 ### config/environments/test.rb
 
 ```ruby
@@ -52,6 +57,8 @@ Rails.application.configure do
   Rails::Auth::ConfigBuilder.test(config)
 end
 ```
+
+This middleware takes no options, but configures `Rails.configuration.x.rails_auth.test_credentials` to be injected into the request during tests. This is needed for the [[RSpec Support]]'s `with_credentials` helper method to function correctly.
 
 ### config/environments/production.rb
 
