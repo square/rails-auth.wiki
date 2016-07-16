@@ -28,17 +28,10 @@ in the middleware stack is used to authenticate another (for e.g.
 
 Rails::Auth ships with one primary AuthZ middleware:
 
-* `Rails::Auth::ACL::Middleware`: support for [[Access Control Lists]].
+* `Rails::Auth::ACL::Middleware`: support for [[Access Control Lists]] (ACLs).
 
-Access Control Lists (ACLs) let you write a single, declarative policy for
-authorization in your application. ACLs are pluggable and let you write
-a single policy which can authorize access using different types of
-credentials.
+ACLs let you write a single, declarative policy for authorization in your application. ACLs are pluggable and let you write a single policy which can authorize access using different types of credentials.
 
-ACLs are a declarative approach to authorization, consolidating policies
-into a single file that can be easily audited by a security team without
-deep understanding of the many eccentricities of Rails. These policies
-provide coarse-grained authorization based on routes (as matched by
-regexes) and the credentials extracted by the AuthN middleware. However,
-the do not provide AuthZ which includes specific domain objects, or
-policies around them.
+ACLs are a declarative approach to authorization, consolidating policies into a single file that can be easily audited by a security team without deep understanding of the many eccentricities of Rails. These policies
+provide coarse-grained authorization based on routes (as matched by regexes) and the credentials extracted by the AuthN middleware. However, the do not provide AuthZ which includes specific domain objects, or
+policies around them. For that we suggest using a library like [Pundit](https://github.com/elabs/pundit).
