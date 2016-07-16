@@ -76,6 +76,20 @@ Rails::Auth includes a module of helper methods you can use from Rails controlle
 
 ```ruby
 class ApplicationController < ActionController::Base
+  # Include this in your ApplicationController
+  include Rails::Auth::ControllerMethods
+end
+```
+
+This defines the following methods:
+
+* `#credentials`: obtain a HashWithIndifferentAccess containing all of the credentials that Rails::Auth has extracted using its AuthN middleware.
+
+Below is a larger example of how you can use the `credentials` method in your app:
+
+```ruby
+class ApplicationController < ActionController::Base
+  # Include this in your ApplicationController
   include Rails::Auth::ControllerMethods
 
   def x509_certificate_ou
@@ -90,7 +104,3 @@ class ApplicationController < ActionController::Base
   end
 end
 ```
-
-This defines the following methods:
-
-* `#credentials`: obtain a HashWithIndifferentAccess containing all of the credentials that Rails::Auth has extracted using its AuthN middleware.
