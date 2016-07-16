@@ -46,7 +46,7 @@ end
 The `development` method accepts the following options:
 
 * `development_credentials:` a hash of simulated credentials to use in the development environment.
-* `error_page:` (defaults to `:debug`) enables [[error page]] middleware for handling AuthZ failures.
+* `error_page:` (defaults to `:debug`) enables [[error page middleware|error handling]] for handling AuthZ failures.
 
 ### config/environments/test.rb
 
