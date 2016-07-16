@@ -30,8 +30,8 @@ end
 
 The `application` method accepts the following options:
 
-* `acl_file:` path to the [[Access Control List|Access Control Lists]] file for this app. Defaults to `config/acl.yml`.
-* `matchers:` a set of ACL [[matchers]] to use. The above example configures [[X.509]] matchers only.
+* **acl_file:** path to the [[Access Control List|Access Control Lists]] file for this app. Defaults to `config/acl.yml`.
+* **matchers:** a set of ACL [[matchers]] to use. The above example configures [[X.509]] matchers only.
 
 ### config/environments/development.rb
 
@@ -45,8 +45,8 @@ end
 
 The `development` method accepts the following options:
 
-* `development_credentials:` a hash of simulated credentials to use in the development environment.
-* `error_page:` (defaults to `:debug`) enables [[error page middleware|error handling]] for handling AuthZ failures.
+* **development_credentials:** a hash of simulated credentials to use in the development environment.
+* **error_page:** (defaults to `:debug`) enables [[error page middleware|error handling]] for handling AuthZ failures.
 
 ### config/environments/test.rb
 
@@ -79,7 +79,7 @@ The `production` method accepts the following options:
 * **cert_filters**: A `Hash` which configures how client certificates are extracted from the Rack environment. You will need to configure your web server to include the certificate in the Rack environment. See notes below for more details.
 * **ca_file**: Path to the certificate authority (CA) bundle with which to authenticate clients. This will typically be the certificates for the internal CA(s) you use to issue X.509 certificates to internal services, as opposed to commercial CAs typically used by browsers. Client certificates will be ignored unless they can be verified by one of the CAs in this bundle.
 * **require_cert**: (default `false`) require a valid client cert in order for the request to complete. This disallows access to your app from any clients who do not have a valid client certificate. When enabled, the middleware will raise the `Rails::Auth::X509::CertificateVerifyFailed` exception.
-* `error_page:` (defaults to `public/403.html`) renders a static [[error page|error handling]] in the event of an authorization failure. Takes a `Pathname` or `String` path to a static file to render, `:debug` to enable a rich access debugger, or `false` to disable the error page and let the exception bubble up.
+* **error_page:** (defaults to `public/403.html`) renders a static [[error page|error handling]] in the event of an authorization failure. Takes a `Pathname` or `String` path to a static file to render, `:debug` to enable a rich access debugger, or `false` to disable the error page and let the exception bubble up.
 
 For [X.509] client certificate-based authentication to work, you will need to configure your web server to include them in your Rack environment, and also configure `cert_filters` correctly to filter and process them from the Rack environment.
 
@@ -126,7 +126,7 @@ end
 
 This defines the following methods:
 
-* `#credentials`: obtain a HashWithIndifferentAccess containing all of the credentials that Rails::Auth has extracted using its AuthN middleware.
+* `#credentials`: obtain a `HashWithIndifferentAccess` containing all of the credentials that Rails::Auth has extracted using its AuthN middleware.
 
 Below is a larger example of how you can use the `credentials` method in your app:
 
