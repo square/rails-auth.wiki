@@ -12,6 +12,8 @@ Then run:
 $ bundle
 ```
 
+You should see the `rails-auth` gem be added to your app.
+
 ## Configuration
 
 The `Rails::Auth::ConfigBuilder` module contains methods to configure Rails::Auth for various environments. We'll be adding it to `config/application.rb` and environment-specific configs.
