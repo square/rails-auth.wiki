@@ -1,4 +1,4 @@
-Rails::Auth includes built-in matchers that allow you to write tests for your ACLs to ensure they have the behavior you expect.
+Rails::Auth includes RSpec support useful for writing Rails integration tests and/or spec for your ACLs to ensure they have the behavior you expect.
 
 To enable RSpec support, require the following:
 
