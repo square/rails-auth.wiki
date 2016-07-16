@@ -99,37 +99,7 @@ The `production` method accepts the following options:
 * **require_cert**: (default `false`) require a valid client cert in order for the request to complete. This disallows access to your app from any clients who do not have a valid client certificate. When enabled, the middleware will raise the `Rails::Auth::X509::CertificateVerifyFailed` exception.
 * **error_page:** (defaults to `public/403.html`) renders a static [[error page|error handling]] in the event of an authorization failure. Takes a `Pathname` or `String` path to a static file to render, `:debug` to enable a rich access debugger, or `false` to disable the error page and let the exception bubble up.
 
-For [[X.509]] client certificate-based authentication to work, you will need to configure your web server to include them in your Rack environment, and also configure `cert_filters` correctly to filter and process them from the Rack environment.
-
-For example, if you're using nginx + Passenger, you'll need to add something like the following to your nginx configuration:
-
-```
-passenger_set_cgi_param X-SSL-Client-Cert $ssl_client_raw_cert;
-```
-
-Once the client certificate is in the Rack environment in some form, you'll need to configure a filter object which can convert it from its Rack environment form into an `OpenSSL::X509::Certificate` instance. There are
-two built in filters you can reference as symbols to do this:
-
-* `:pem`: parses certificates from the Privacy Enhanced Mail format
-* `:java`:  converts `sun.security.x509.X509CertImpl` certificate chains
-
-The `cert_filters` parameter is a mapping of Rack environment names to corresponding filters:
-
-```ruby
-cert_filters: { "X-SSL-Client-Cert" => :pem }
-```
-
-In addition to these symbols, a filter can be any object that responds to the `#call` method, such as a `Proc`. The following filter will parse PEM certificates:
-
-```ruby
-cert_filters: {
-  "X-SSL-Client-Cert" => proc do |pem|
-    OpenSSL::X509::Certificate.new(pem)
-  end
-}
-```
-
-When certificates are recognized and verified, a `Rails::Auth::X509::Certificate` object will be added to the Rack environment under `env["rails-auth.credentials"]["x509"]`. This middleware will never add any certificate to the environment's credentials that hasn't been verified against the configured CA bundle.
+For [[X.509]] client certificate-based authentication to work, you will need to configure your web server to include them in your Rack environment, and also configure `cert_filters` correctly to filter and process them from the Rack environment. Please see the [[X.509]] page for more information on how to configure `cert_filters`.
 
 ## Controller Methods
 
