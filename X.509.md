@@ -15,6 +15,11 @@ Now when you define your ACL, you can restrict access to particular routes based
     ou: ponycopter
 ```
 
+The following options can be passed to the matcher:
+
+* **cn:** common name of the certificate, e.g. app name or app/host
+* **ou:** organizational unit name of the certificate, e.g. app name or team name
+
 ## cert_filters
 
 For [[X.509]] client certificate-based authentication to work, you will need to configure your web server to include them in your Rack environment, and also configure `cert_filters` correctly to filter and process them from the Rack environment.
