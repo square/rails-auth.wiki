@@ -30,7 +30,7 @@ end
 
 The following helper methods are available:
 
-* `x509_certificate`, `x509_certificate_hash`: create instance doubles of Rails::Auth::X509::Certificate
+* `x509_certificate`, `x509_certificate_hash`: create instance doubles of `Rails::Auth::X509::Certificate` (see [[X.509]])
 * Request builders: The following methods build requests from the described path:
   * `get_request`
   * `head_request`
