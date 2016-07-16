@@ -1,7 +1,7 @@
 Rails::Auth makes use of multiple, independent, single-purpose middleware
 classes to handle specific types of AuthN/AuthZ.
 
-### AuthN
+## AuthN
 
 Rails::Auth ships with the following AuthN middleware:
 
@@ -24,7 +24,7 @@ in the middleware stack is used to authenticate another (for e.g.
 
 [channel-bound cookies]: http://www.browserauth.net/channel-bound-cookies
 
-### AuthZ
+## AuthZ
 
 Rails::Auth ships with one primary AuthZ middleware:
 
