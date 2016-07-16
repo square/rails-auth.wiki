@@ -1,3 +1,63 @@
+## Gemfile
+
+Add the following to your Rails app's Gemfile:
+
+```ruby
+gem "rails-auth"
+```
+
+Then run:
+
+```
+$ bundle
+```
+
+## Configuration
+
+The `Rails::Auth::ConfigBuilder` module contains methods to configure Rails::Auth for various environments. We'll be adding it to `config/application.rb` and environment-specific configs.
+
+### config/application.rb
+
+```ruby
+module MyApp
+  class Application < Rails::Application
+    [...]
+
+    Rails::Auth::ConfigBuilder.application(config)
+  end
+end
+```
+
+### config/environments/development.rb
+
+```ruby
+Rails.application.configure do
+  # Settings specified here will take precedence over those in config/application.rb.
+
+  Rails::Auth::ConfigBuilder.development(config)
+end
+```
+
+### config/environments/test.rb
+
+```ruby
+Rails.application.configure do
+  # Settings specified here will take precedence over those in config/application.rb.
+
+  Rails::Auth::ConfigBuilder.test(config)
+end
+```
+
+### config/environments/production.rb
+
+```ruby
+Rails.application.configure do
+  # Settings specified here will take precedence over those in config/application.rb.
+
+  Rails::Auth::ConfigBuilder.production(config)
+end
+```
+
 ## Controller Methods
 
 Rails::Auth includes a module of helper methods you can use from Rails controllers. Include them like so:
