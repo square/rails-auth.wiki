@@ -4,4 +4,4 @@
 * [[Rack Usage]]: how to use Rails::Auth's middleware outside of a Rails app
 * [[Access Control Lists]]: how to define policy for what actions are allowed
 * [[X.509]]: how to authorize requests using X.509 client certificates
-* [[Testing Support]]: how to test Rails::Auth using RSpec and other frameworks
+* [[RSpec Support]]: use RSpec to write integration tests for Rails::Auth features and specs for ACLs
