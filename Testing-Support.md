@@ -17,7 +17,7 @@ RSpec.describe "example_acl.yml", acl_spec: true do
   subject do
     Rails::Auth::ACL.from_yaml(
       File.read("/path/to/example_acl.yml"),
-      matchers: { allow_x509_subject: Rails::Auth::X509::Matcher } # add your custom matchers too
+      matchers: { allow_x509_subject: Rails::Auth::X509::Matcher }
     )
   end
 
