@@ -47,7 +47,7 @@ acl_auth = Rails::Auth::ACL::Middleware.new(app, acl: acl)
 x509_auth = Rails::Auth::X509::Middleware.new(
   acl_auth,
   ca_file: "/path/to/my/cabundle.pem"
-  cert_filters: { 'X-SSL-Client-Cert' => :pem },
+  cert_filters: { "X-SSL-Client-Cert" => :pem },
   require_cert: true
 )
 
@@ -80,14 +80,14 @@ two built in filters you can reference as symbols to do this:
 The `cert_filters` parameter is a mapping of Rack environment names to corresponding filters:
 
 ```ruby
-cert_filters: { 'X-SSL-Client-Cert' => :pem }
+cert_filters: { "X-SSL-Client-Cert" => :pem }
 ```
 
 In addition to these symbols, a filter can be any object that responds to the `#call` method, such as a `Proc`. The following filter will parse PEM certificates:
 
 ```ruby
 cert_filters: {
-  'X-SSL-Client-Cert' => proc do |pem|
+  "X-SSL-Client-Cert" => proc do |pem|
     OpenSSL::X509::Certificate.new(pem)
   end
 }
@@ -122,7 +122,7 @@ acl_auth = Rails::Auth::ACL::Middleware.new(app, acl: acl)
 x509_auth = Rails::Auth::X509::Middleware.new(
   acl_auth,
   ca_file: "/path/to/my/cabundle.pem"
-  cert_filters: { 'X-SSL-Client-Cert' => :pem },
+  cert_filters: { "X-SSL-Client-Cert" => :pem },
   require_cert: true
 )
 
@@ -148,7 +148,7 @@ acl_auth = Rails::Auth::ACL::Middleware.new(app, acl: acl)
 x509_auth = Rails::Auth::X509::Middleware.new(
   acl_auth,
   ca_file: "/path/to/my/cabundle.pem"
-  cert_filters: { 'X-SSL-Client-Cert' => :pem },
+  cert_filters: { "X-SSL-Client-Cert" => :pem },
   require_cert: true
 )
 
