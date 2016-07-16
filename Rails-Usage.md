@@ -30,7 +30,7 @@ end
 
 The `application` method accepts the following options:
 
-* `acl_file:` path to the [[Access Control Lists|Access Control List]] file for this app. Defaults to `config/acl.yml`
+* `acl_file:` path to the [[Access Control List|Access Control Lists]] file for this app. Defaults to `config/acl.yml`
 * `matchers:` a set of ACL [[matchers]] to use. The above example configures [[X.509]] matchers only.
 
 ### config/environments/development.rb
