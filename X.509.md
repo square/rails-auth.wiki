@@ -2,7 +2,7 @@ Rails::Auth is designed to support microservice ecosystems identified by [X.509 
 
 ## ACL Matcher
 
-To enable X.509 support in Rails::Auth, pass in the [[matcher]] class for X.509 certificates: `Rails::Auth::X509::Matcher` class when creating your [[Access Control List|Access Control Lists]] object, along with a key name you'll use in your ACL like `allow_x509_subject`).
+To enable X.509 support in Rails::Auth, pass in the [[matcher|matchers]] class for X.509 certificates: `Rails::Auth::X509::Matcher` class when creating your [[Access Control List|Access Control Lists]] object, along with a key name you'll use in your ACL like `allow_x509_subject`).
 
 Now when you define your ACL, you can restrict access to particular routes based on the client's X.509 certificate:
 
