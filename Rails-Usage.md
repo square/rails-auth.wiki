@@ -23,10 +23,15 @@ module MyApp
   class Application < Rails::Application
     [...]
 
-    Rails::Auth::ConfigBuilder.application(config)
+    Rails::Auth::ConfigBuilder.application(config, matchers: { allow_x509_subject: Rails::Auth::X509::Matcher })
   end
 end
 ```
+
+The `application` method accepts the following options:
+
+* `acl_file:` path to the [[Access Control List]] file for this app. Defaults to `config/acl.yml`
+* `matchers:` a set of ACL [[matchers]] to use. The above example configures [[X.509]] matchers only.
 
 ### config/environments/development.rb
 
