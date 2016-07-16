@@ -1,4 +1,4 @@
-### Controller Methods
+## Controller Methods
 
 Rails::Auth includes a module of helper methods you can use from Rails controllers. Include them like so:
 
