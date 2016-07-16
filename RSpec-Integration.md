@@ -48,7 +48,7 @@ It accepts the following options:
 
 The `x509_certificate_hash` method produces a credential hash containing a `Rails::Auth::X509::Certificate`, and is shorthand so you don't have to do `{"x509" => x509_certificate(...)}`. See the `#with_credentials` example for use in context.
 
-See also: [X.509] Wiki page.
+See also: [[X.509]] Wiki page.
 
 [verifying double]: https://relishapp.com/rspec/rspec-mocks/docs/verifying-doubles
 
