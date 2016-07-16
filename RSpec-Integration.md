@@ -19,7 +19,7 @@ RSpec.describe MyApiController, type: :request do
     let(:another_app) { "quux" }
 
     it "permits access to the 'foobar' app" do
-      with_credentials(x509_certificate_hash(cn: example_app)) do
+      with_credentials(x509: x509_certificate(cn: example_app)) do
         get my_api_path
       end
 
