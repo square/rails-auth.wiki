@@ -6,7 +6,7 @@ To enable RSpec support, require the following:
 require "rails/auth/rspec"
 ```
 
-## Helper methods
+## Helper Methods
 
 ### `with_credentials`: simulate credentials in tests
 
