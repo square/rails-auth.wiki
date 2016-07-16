@@ -28,7 +28,7 @@ in the middleware stack is used to authenticate another (for e.g.
 
 Rails::Auth ships with one primary AuthZ middleware:
 
-* `Rails::Auth::ACL::Middleware`: support for Access Control Lists.
+* `Rails::Auth::ACL::Middleware`: support for [[Access Control Lists]].
 
 Access Control Lists (ACLs) let you write a single, declarative policy for
 authorization in your application. ACLs are pluggable and let you write
