@@ -2,7 +2,7 @@ Rails::Auth is designed to support microservice ecosystems identified by [X.509 
 
 To enable X.509 support in Rails::Auth, pass in `allow_x509_subject` as a matcher:
 
-```
+```ruby
 acl = Rails::Auth::ACL.from_yaml(
   File.read("/path/to/my/acl.yaml")
   matchers: { allow_x509_subject: Rails::Auth::X509::Matcher }
