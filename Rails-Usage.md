@@ -20,7 +20,7 @@ The `Rails::Auth::ConfigBuilder` module contains methods to configure Rails::Aut
 
 ### config/acl.yml
 
-This file contains our app's [[Access Control List]]. Here is a starter ACL you can use that allows access to `/` and `/assets`:
+This file contains our app's [[Access Control List|Access Control Lists]]. Here is a starter ACL you can use that allows access to `/` and `/assets`:
 
 ```yaml
 ---
