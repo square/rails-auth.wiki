@@ -10,4 +10,5 @@
 * [[Access Control Lists]]: how to define policy for what actions are allowed
 * [[Matchers]]: how to make access control decisions based on credentials
 * [[X.509]]: how to authorize requests using X.509 client certificates
+* [[Error Handling]]: show a rich debugger or static 403 page on authorization errors
 * [[RSpec Support]]: use RSpec to write integration tests for Rails::Auth features and specs for ACLs
