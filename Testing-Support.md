@@ -1,4 +1,4 @@
-### RSpec integration
+## RSpec integration
 
 Rails::Auth includes built-in matchers that allow you to write tests for your ACLs to ensure they have the behavior you expect.
 
@@ -46,13 +46,13 @@ The following matchers are available:
 
 * `allow_request`: allows a request with the given Rack environment, and optional credentials
 
-### Credential Injector Middleware
+## Credential Injector Middleware
 
 `Rails::Auth::Credentials::InjectorMiddleware` allows you to arbitrarily override the credentials in the Rack environment. This is useful for development and testing purposes when you'd like to simulate certain credentials being in place without e.g. actually configuring unique X.509 certificates for each scenario.
 
 Below is an example of how you might configure Rails' `config/environments/development.rb` and `config/environments/test.rb` files to use the middleware:
 
-#### config/environments/development.rb example
+### config/environments/development.rb example
 
 ```ruby
 Rails.application.configure do
@@ -69,7 +69,7 @@ Rails.application.configure do
 end
 ```
 
-#### config/environments/test.rb example
+### config/environments/test.rb example
 
 ```ruby
 Rails.application.configure do
