@@ -126,7 +126,7 @@ x509_auth = Rails::Auth::X509::Middleware.new(
   require_cert: true
 )
 
-error_page = Rails::Auth::ErrorPage::Middleware.new(x509_auth, acl: acl)
+error_page = Rails::Auth::ErrorPage::DebugMiddleware.new(x509_auth, acl: acl)
 
 run error_page
 ```
