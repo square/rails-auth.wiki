@@ -71,7 +71,7 @@ RSpec.describe "example_acl.yml", acl_spec: true do
 
   describe "/path/to/resource" do
     it { is_expected.to     permit get_request(credentials: example_credentials) }
-    it { is_expected.not_to permit get_request) }
+    it { is_expected.not_to permit get_request }
   end
 end
 ```
