@@ -8,7 +8,7 @@ require "rails/auth/rspec"
 
 ## Helper methods
 
-### with_credentials: simulate credentials in tests
+### `with_credentials`: simulate credentials in tests
 
 Allows you to configure a `Hash` of credentials (or doubles of them) to be used in the test. Helpful for simulating various scenarios in integration tests:
 
@@ -37,7 +37,7 @@ RSpec.describe MyApiController, type: :request do
 end
 ```
 
-### x509_certificate, x509_certificate_hash: create X.509 certificate doubles
+### `x509_certificate`, `x509_certificate_hash`: create X.509 certificate doubles
 
 The `x509_certificate` method creates a [verifying double] of a `Rails::Auth::X509::Certificate`. 
 
