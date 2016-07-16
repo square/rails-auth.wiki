@@ -8,6 +8,56 @@ To enable RSpec support, require the following:
 require "rails/auth/rspec"
 ```
 
+## Helper methods
+
+### with_credentials: simulate credentials in tests
+
+Allows you to configure a `Hash` of credentials (or doubles of them) to be used in the test. Helpful for simulating various scenarios in integration tests:
+
+```ruby
+RSpec.describe MyApiController, type: :request do
+  describe "#index" do
+    let(:example_app) { "foobar" }
+    let(:another_app) { "quux" }
+
+    it "permits access to the 'foobar' app" do
+      with_credentials(x509_certificate_hash(cn: example_app)) do
+        get my_api_path
+      end
+
+      expect(response.code).to eq "200"    
+    end
+
+    it "disallows the 'quux' app" do
+      with_credentials(x509: x509_certificate(cn: another_app)) do
+        get my_api_path
+      end
+
+      expect(response.code).to eq "403"
+    end
+  end
+end
+```
+
+### x509_certificate, x509_certificate_hash: create X.509 certificate doubles
+
+The `x509_certificate` method creates a [verifying double] of a `Rails::Auth::X509::Certificate`. 
+
+It accepts the following options:
+
+* **cn**: common name of the certificate (e.g. app name or app/host combo)
+* **ou**: organizational unit of the certificate (e.g. app name, team name)
+
+The `x509_certificate_hash` method produces a credential hash containing a `Rails::Auth::X509::Certificate`, and is shorthand so you don't have to do `{"x509" => x509_certificate(...)}`. See the `#with_credentials` example for use in context.
+
+See also: [X.509] Wiki page.
+
+[verifying double]: https://relishapp.com/rspec/rspec-mocks/docs/verifying-doubles
+
+## ACL Specs
+
+Rails::Auth provides its own extensions to RSpec to allow you to write specs for the behavior of ACLs.
+
 Below is an example of how to write an ACL spec:
 
 ```ruby
@@ -22,15 +72,12 @@ RSpec.describe "example_acl.yml", acl_spec: true do
   end
 
   describe "/path/to/resource" do
-    it { is_expected.to     permit get_request(certificates: example_credentials) }
+    it { is_expected.to     permit get_request(credentials: example_credentials) }
     it { is_expected.not_to permit get_request) }
   end
 end
 ```
 
-The following helper methods are available:
-
-* `x509_certificate`, `x509_certificate_hash`: create instance doubles of `Rails::Auth::X509::Certificate` (see [[X.509]])
 * Request builders: The following methods build requests from the described path:
   * `get_request`
   * `head_request`
@@ -45,43 +92,3 @@ The following helper methods are available:
 The following matchers are available:
 
 * `allow_request`: allows a request with the given Rack environment, and optional credentials
-
-## Credential Injector Middleware
-
-`Rails::Auth::Credentials::InjectorMiddleware` allows you to arbitrarily override the credentials in the Rack environment. This is useful for development and testing purposes when you'd like to simulate certain credentials being in place without e.g. actually configuring unique X.509 certificates for each scenario.
-
-Below is an example of how you might configure Rails' `config/environments/development.rb` and `config/environments/test.rb` files to use the middleware:
-
-### config/environments/development.rb example
-
-```ruby
-Rails.application.configure do
-  # Settings specified here will take precedence over those in config/application.rb.
-  [...]
-
-  # Simulate being "joeadmin" when used in development
-  config.middleware.insert_before Rails::Auth::ACL::Middleware,
-    Rails::Auth::Credentials::InjectorMiddleware,
-    "user_token" => MyCredential.new(
-      username:  "joeadmin",
-      claims:    %w(admins),
-    )
-end
-```
-
-### config/environments/test.rb example
-
-```ruby
-Rails.application.configure do
-  # Settings specified here will take precedence over those in config/application.rb.
-  [...]
-
-  # Support configurable test credentials for simulating various scenarios in tests
-  config.x.test.credentials = {}
-  config.middleware.insert_before Rails::Auth::ACL::Middleware,
-    Rails::Auth::Credentials::InjectorMiddleware,
-    config.x.test.credentials
-end
-```
-
-Now in your tests, you can change `Rails.configuration.x.test.credentials` and it will be injected into the Rack environment.
