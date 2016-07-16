@@ -16,7 +16,23 @@ You should see the `rails-auth` gem be added to your app.
 
 ## Configuration
 
-The `Rails::Auth::ConfigBuilder` module contains methods to configure Rails::Auth for various environments. We'll be adding it to `config/application.rb` and environment-specific configs.
+The `Rails::Auth::ConfigBuilder` module contains methods to configure Rails::Auth for various environments. We'll be adding it to `config/application.rb` and environment-specific configs. We'll also need to create an ACL file:
+
+### config/acl.yml
+
+This file contains our app's [[Access Control List]]. Here is a starter ACL you can use that allows access to `/` and `/assets`:
+
+```yaml
+---
+- resources:
+  - path: "/"
+    method: GET
+  - path: "/assets/.*"
+    method: GET
+  allow_all: true
+```
+
+Each time you add new routes to your app, you will have to add them to your ACL and decide how they should be authorized. See [[Access Control Lists]] for more information.
 
 ### config/application.rb
 
