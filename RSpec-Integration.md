@@ -10,7 +10,7 @@ require "rails/auth/rspec"
 
 ### `with_credentials`: simulate credentials in tests
 
-Allows you to configure a `Hash` of credentials (or doubles of them) to be used in the test. Helpful for simulating various scenarios in integration tests:
+Configures a `Hash` of credentials (or doubles of them) to be used in the test. Helpful for simulating various scenarios in integration tests:
 
 ```ruby
 RSpec.describe MyApiController, type: :request do
