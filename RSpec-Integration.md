@@ -1,5 +1,3 @@
-## RSpec integration
-
 Rails::Auth includes built-in matchers that allow you to write tests for your ACLs to ensure they have the behavior you expect.
 
 To enable RSpec support, require the following:
