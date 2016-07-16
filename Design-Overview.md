@@ -5,7 +5,7 @@ classes to handle specific types of AuthN/AuthZ.
 
 Rails::Auth ships with the following AuthN middleware:
 
-* `Rails::Auth::X509::Middleware`: authenticates X.509 certificates obtained
+* `Rails::Auth::X509::Middleware`: authenticates [[X.509]] certificates obtained
   from the Rack environment.
 
 The goal of Rails::Auth's AuthN middleware is to authenticate *credentials*
