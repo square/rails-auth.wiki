@@ -66,8 +66,11 @@ This middleware takes no options, but configures `Rails.configuration.x.rails_au
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
-  Rails::Auth::ConfigBuilder.production(config, cert_filters: { "X-SSL-Client-Cert" => :pem },
-                                                ca_file: "/path/to/your/internal/ca.pem")
+  Rails::Auth::ConfigBuilder.production(
+    config,
+    cert_filters: { "X-SSL-Client-Cert" => :pem },
+    ca_file: "/path/to/your/internal/ca.pem"
+  )
 end
 ```
 
