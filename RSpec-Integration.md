@@ -39,14 +39,39 @@ end
 
 ### `x509_certificate`, `x509_certificate_hash`: create X.509 certificate doubles
 
-The `x509_certificate` method creates a [verifying double] of a `Rails::Auth::X509::Certificate`. 
+The `x509_certificate` method creates a [verifying double] of a `Rails::Auth::X509::Certificate`. See the `#with_credentials` example for use in context.
 
 It accepts the following options:
 
 * **cn**: common name of the certificate (e.g. app name or app/host combo)
 * **ou**: organizational unit of the certificate (e.g. app name, team name)
 
-The `x509_certificate_hash` method produces a credential hash containing a `Rails::Auth::X509::Certificate`, and is shorthand so you don't have to do `{"x509" => x509_certificate(...)}`. See the `#with_credentials` example for use in context.
+The `x509_certificate_hash` method produces a credential hash containing a `Rails::Auth::X509::Certificate`, and is shorthand so you don't have to do `{"x509" => x509_certificate(...)}`. Below is the same example as from `#with_credentials`, but rewritten with the `x509_certificate_hash` shorthand:
+
+```ruby
+RSpec.describe MyApiController, type: :request do
+  describe "#index" do
+    let(:example_app) { "foobar" }
+    let(:another_app) { "quux" }
+
+    it "permits access to the 'foobar' app" do
+      with_credentials(x509_certificate_hash(cn: example_app)) do
+        get my_api_path
+      end
+
+      expect(response.code).to eq "200"    
+    end
+
+    it "disallows the 'quux' app" do
+      with_credentials(x509_certificate_hash(cn: another_app)) do
+        get my_api_path
+      end
+
+      expect(response.code).to eq "403"
+    end
+  end
+end
+```
 
 See also: [[X.509]] Wiki page.
 
