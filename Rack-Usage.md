@@ -71,13 +71,11 @@ When an authorization error occurs, the `Rails::Auth::NotAuthorizedError` except
 
 You can write your own middleware that catches `Rails::Auth::NotAuthorizedError` if you'd like. However, this library includes two middleware for rescuing this exception for you and displaying an error page.
 
+For more information, see the [[Error Handling]] Wiki page.
+
 #### Rails::Auth::ErrorPage::DebugMiddleware
 
-This middleware displays a detailed error page intended to help debug authorization errors:
-
-![Debug Error Page](https://raw.github.com/square/rails-auth/master/images/debug_error_page.png)
-
-Please be aware this middleware leaks information about your ACL to a potential attacker. Make sure you're ok with that information being public before using it. If you would like to avoid leaking that information, see `Rails::Auth::ErrorPage::Middleware` below.
+This middleware displays a detailed error page intended to help debug authorization errors. Please be aware this middleware leaks information about your ACL to a potential attacker. Make sure you're ok with that information being public before using it. If you would like to avoid leaking that information, see `Rails::Auth::ErrorPage::Middleware` below.
 
 ```ruby
 app = MyRackApp.new
