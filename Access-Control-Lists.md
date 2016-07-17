@@ -39,3 +39,5 @@ The following [[matchers]] are built-in and always available:
 
 * **allow_all**: (options: `true` or `false`) always allow requests to the
   given resources (so long as `true` is passed as the option)
+
+Rails::Auth also ships with [[matchers]] for [[X.509]] certificates.
