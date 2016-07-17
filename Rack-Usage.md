@@ -142,11 +142,11 @@ acl = Rails::Auth::ACL.from_yaml(
 
 acl_auth = Rails::Auth::ACL::Middleware.new(app, acl: acl)
 
-monitor_callback = lambda do |env, success|
+callback = lambda do |env, success|
   puts "AuthZ result for #{env["PATH_INFO"]}: #{success}" 
 end
 
-monitor_middleware = Rails::Auth::Monitor::Middleware.new(acl_auth, monitor_callback)
+monitor_middleware = Rails::Auth::Monitor::Middleware.new(acl_auth, callback)
 
 run monitor_middleware
 ```
