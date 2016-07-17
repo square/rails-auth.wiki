@@ -134,10 +134,6 @@ run error_page
 
 `Rails::Auth::Monitor::Middleware` allows you to configure a user-specified callback which is fired each time an authorization decision is made:
 
-## ACL Middleware
-
-Once you've defined an [[Access Control List|Access Control Lists]], you'll need to create a corresponding ACL object in Ruby and a middleware to authorize requests using that ACL. Add the following code anywhere you can modify the middleware chain (e.g. config.ru):
-
 ```ruby
 app = MyRackApp.new
 
