@@ -129,3 +129,30 @@ error_page = Rails::Auth::ErrorPage::Middleware.new(
 
 run error_page
 ```
+
+## Monitor Middleware
+
+`Rails::Auth::Monitor::Middleware` allows you to configure a user-specified callback which is fired each time an authorization decision is made:
+
+## ACL Middleware
+
+Once you've defined an [[Access Control List|Access Control Lists]], you'll need to create a corresponding ACL object in Ruby and a middleware to authorize requests using that ACL. Add the following code anywhere you can modify the middleware chain (e.g. config.ru):
+
+```ruby
+app = MyRackApp.new
+
+acl = Rails::Auth::ACL.from_yaml(
+  File.read("/path/to/my/acl.yaml"),
+  matchers: { allow_claims: MyClaimsMatcher }
+)
+
+acl_auth = Rails::Auth::ACL::Middleware.new(app, acl: acl)
+
+monitor_callback = lambda do |env, success|
+  puts "AuthZ result for #{env["PATH_INFO"]}: #{success}" 
+end
+
+monitor_middleware = Rails::Auth::Monitor::Middleware.new(acl_auth, monitor_callback)
+
+run monitor_middleware
+```
